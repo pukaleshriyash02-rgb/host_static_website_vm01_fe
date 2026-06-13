@@ -17,6 +17,16 @@ deploy:
 
     - ssh-keyscan -H $VM01_HOST >> ~/.ssh/known_hosts
 
+
+
   script:
-    - ansible -i inventory.ini webservers -m ping
-    - ansible-playbook -i inventory.ini deploy.yml
+    # - ansible -i inventory.ini all -m ping
+    # - ansible-playbook -i inventory.ini rancher.yml
+    #########################################################
+    # - ansible-inventory -i inventory.yml --list
+    # - ansible -i inventory.yml all -m ping
+    # - ansible-playbook -i inventory.yml deploy.yml    
+#########################################################
+    - ansible -i inventory.ini webserver -m ping -e ansible_host=$VM01_HOST -e ansible_user=$VM01_USER --private-key ~/.ssh/id_ed25519
+    - ansible-playbook -i inventory.ini deploy.yml -e ansible_host=$VM01_HOST -e ansible_user=$VM01_USER --private-key ~/.ssh/id_ed25519
+
