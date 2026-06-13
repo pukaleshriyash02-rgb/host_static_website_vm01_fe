@@ -1,6 +1,6 @@
 ---
 - name: Deploy Website
-  hosts: webservers
+  hosts: webserver
   become: yes
 
   tasks:
